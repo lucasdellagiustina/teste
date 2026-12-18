@@ -15,6 +15,18 @@
   body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column}
   header{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff10}
   header h1{font-size:18px;letter-spacing:.3px}
+  .brand{display:flex;align-items:center;min-width:0}
+  /* Luzes de Natal */
+  .snowman{font-size:22px;line-height:1;margin-left:12px;margin-top:2px;user-select:none}
+  .lights{position:relative;display:flex;gap:11px;margin-left:16px;padding:0 6px;align-items:flex-start;height:30px}
+  .lights::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;border-radius:2px;background:#3a4068}
+  .lights i{position:relative;display:block;width:9px;height:13px;margin-top:7px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+    background:var(--c);box-shadow:0 0 9px 2px var(--c);animation:xmasBlink 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * -.3s)}
+  .lights i:nth-child(even){margin-top:11px}
+  .lights i::before{content:"";position:absolute;left:2px;top:-5px;width:5px;height:5px;border-radius:1px;background:#3a4068}
+  @keyframes xmasBlink{0%,100%{opacity:1;box-shadow:0 0 10px 3px var(--c)}50%{opacity:.28;box-shadow:0 0 2px 0 var(--c)}}
+  @media(max-width:600px){.snowman{font-size:19px;margin-left:8px}.lights{margin-left:8px;gap:9px}.lights i:nth-child(n+7){display:none}}
+  @media(prefers-reduced-motion:reduce){.lights i{animation:none}}
   header h1 span{color:var(--accent)}
   #status{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
   #status i{width:9px;height:9px;border-radius:50%;background:var(--muted);display:inline-block}
@@ -65,6 +77,8 @@
   .vol input{width:90px;accent-color:var(--accent)}
   .opt select{background:var(--panel2);color:var(--text);border:1px solid #ffffff14;border-radius:8px;padding:6px 8px;font-size:13px;outline:none}
   .tile .label.who{display:flex;align-items:center;gap:6px}
+  .micOff{display:none;font-size:13px;line-height:1}
+  #callTimer{display:none;font-variant-numeric:tabular-nums;margin-left:4px;color:var(--text);font-weight:600}
   .miniAv{width:18px;height:18px;image-rendering:pixelated;border-radius:4px;display:none}
   .avatarBox{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#12162b}
   .avatarBox.show{display:flex}
@@ -99,17 +113,6 @@
   .vrow label b{color:var(--text);font-weight:600}
   .vrow input[type=range]{width:100%;accent-color:var(--accent)}
   .vrow small{display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4}
-  #chatPanel{position:fixed;right:16px;bottom:84px;width:min(340px,92vw);height:min(420px,60vh);background:var(--panel);border:1px solid #ffffff18;border-radius:var(--radius);box-shadow:0 10px 40px #000a;display:none;flex-direction:column;z-index:10}
-  #chatPanel.open{display:flex}
-  #chatHead{padding:12px 14px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff14}
-  #chatHead button{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
-  #chatLog{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-  .msg{max-width:85%;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;background:var(--panel2);align-self:flex-start;word-break:break-word;white-space:pre-wrap}
-  .msg.me{align-self:flex-end;background:var(--accent)}
-  .msg.sys{align-self:center;background:none;color:var(--muted);font-size:12px}
-  .msg small{display:block;font-size:11px;opacity:.7;margin-bottom:2px}
-  #chatForm{display:flex;gap:8px;padding:10px;border-top:1px solid #ffffff14}
-  #chatBadge{background:var(--danger);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:6px;display:none}
   @media(max-width:700px){
     #stage.has-screen{grid-template-columns:1fr;grid-template-rows:2fr 1fr 1fr}
     #stage.has-screen .tile.screen{grid-column:1;grid-row:1}
@@ -119,8 +122,12 @@
 </head>
 <body>
 <header>
-  <h1>Meet<span>Lite</span></h1>
-  <div id="status"><i></i><span>Desconectado</span></div>
+  <div class="brand">
+    <h1>Meet<span>Lite</span></h1>
+    <span class="snowman" aria-hidden="true" title="Boas festas!">⛄</span>
+    <div class="lights" aria-hidden="true"><i style="--c:#ff4d5e;--i:0"></i><i style="--c:#35c58a;--i:1"></i><i style="--c:#ffd23f;--i:2"></i><i style="--c:#5b9bff;--i:3"></i><i style="--c:#ff7eb6;--i:4"></i><i style="--c:#ff8a3d;--i:5"></i><i style="--c:#ff4d5e;--i:6"></i><i style="--c:#35c58a;--i:7"></i><i style="--c:#ffd23f;--i:8"></i><i style="--c:#5b9bff;--i:9"></i><i style="--c:#ff7eb6;--i:10"></i><i style="--c:#ff8a3d;--i:11"></i></div>
+  </div>
+  <div id="status"><i></i><span>Desconectado</span><span id="callTimer" title="Tempo de chamada"></span></div>
 </header>
 
 <main>
@@ -134,7 +141,10 @@
         <input type="text" id="userName" placeholder="Seu nome" maxlength="24" autocomplete="nickname">
       </div>
       <div class="avHint">Toque no quadrado 🎨 para criar seu avatar em pixel art.</div>
-      <button class="btn" id="btnCreate">Criar nova sala</button>
+      <input type="text" id="roomName" placeholder="Nome da sala (opcional, ex: jogatina)" maxlength="24" autocomplete="off" style="width:100%;margin-bottom:8px">
+      <label class="opt" style="margin-bottom:6px"><input type="checkbox" id="optFixed" checked> Usar sempre o mesmo link (guardado neste navegador)</label>
+      <div class="avHint" id="roomHint" style="margin:0 0 14px;word-break:break-all"></div>
+      <button class="btn" id="btnCreate">Abrir sala</button>
       <div class="divider">ou entre em uma sala</div>
       <div class="row">
         <input type="text" id="joinId" placeholder="Código da sala" autocomplete="off">
@@ -160,7 +170,7 @@
         <video id="remoteCam" autoplay playsinline></video>
         <div class="avatarBox" id="remoteAvatarBox"><img id="remoteAvatarImg" alt=""><div class="initial" id="remoteInitial">P</div></div>
         <div class="wait" id="waitMsg">Aguardando alguém entrar na sala…</div>
-        <div class="label who"><img class="miniAv" id="remoteMini" alt=""><span id="remoteName">Participante</span></div>
+        <div class="label who"><img class="miniAv" id="remoteMini" alt=""><span id="remoteName">Participante</span><span class="micOff" id="remoteMic" title="Microfone silenciado">🔇</span></div>
       </div>
       <div class="tile screen hidden" id="tileLocalScreen">
         <video id="localScreen" autoplay playsinline muted></video>
@@ -169,7 +179,7 @@
       <div class="tile" id="tileLocal">
         <video id="localCam" autoplay playsinline muted style="transform:scaleX(-1)"></video>
         <div class="avatarBox" id="localAvatarBox"><img id="localAvatarImg" alt=""><div class="initial" id="localInitial">V</div></div>
-        <div class="label who"><img class="miniAv" id="localMini" alt=""><span id="localName">Você</span></div>
+        <div class="label who"><img class="miniAv" id="localMini" alt=""><span id="localName">Você</span><span class="micOff" id="localMic" title="Microfone silenciado">🔇</span></div>
       </div>
     </div>
     <div id="controls">
@@ -177,14 +187,13 @@
       <button class="ctl" id="btnCam">📷 Câmera</button>
       <button class="ctl" id="btnScreen">🖥️ Compartilhar tela</button>
       <button class="ctl" id="btnVol">🔊 Volume</button>
-      <button class="ctl" id="btnChat">💬 Chat<span id="chatBadge">0</span></button>
       <label class="opt"><input type="checkbox" id="optScreenAudio" checked> Incluir áudio da tela</label>
       <label class="opt"><input type="checkbox" id="optDuck" checked> Priorizar voz</label>
-      <label class="opt" title="Só ative se a voz do outro estiver voltando como eco no som da tela"><input type="checkbox" id="optEcho"> Evitar eco da voz</label>
+      <label class="opt" title="Abaixa o som da tela que você transmite enquanto o participante fala, para a voz dele não voltar como eco"><input type="checkbox" id="optEcho" checked> Evitar eco da voz</label>
       <label class="opt">Qualidade da tela
         <select id="optQuality">
           <option value="fluid" selected>Fluidez – jogos (720p · 60fps)</option>
-          <option value="balanced">Equilibrado (1080p · 30fps)</option>
+          <option value="balanced">Equilibrado (1080p · 40fps)</option>
           <option value="sharp">Nitidez – texto/slides (1080p · 15fps)</option>
           <option value="saver">Economia – internet fraca (540p · 30fps)</option>
         </select>
@@ -208,14 +217,6 @@
     <input type="range" id="volScreenOut" min="0" max="100" value="60">
     <small>Controla o quanto de som da sua tela o outro participante ouve. Vale na hora, mesmo durante a transmissão.</small>
   </div>
-</div>
-<div id="chatPanel">
-  <div id="chatHead"><span>Chat da sala</span><button type="button" id="chatClose">✕</button></div>
-  <div id="chatLog"></div>
-  <form id="chatForm" autocomplete="off">
-    <input type="text" id="chatInput" placeholder="Digite uma mensagem…" maxlength="500">
-    <button class="btn" type="submit" style="width:auto">Enviar</button>
-  </form>
 </div>
 <div id="avModal" class="modal">
   <div class="modalCard">
@@ -259,10 +260,16 @@
   let myAvatar = null, remoteAvatar = null, remoteCamOn = true, dataConn = null;
   try { const a = localStorage.getItem("meetlite-avatar"); if (a && AV_RE.test(a)) myAvatar = a; } catch(e){}
   let lastRemoteSpeech = 0;       // última vez que o outro participante falou (anti-eco)
+  // Reconexão automática
+  let leaving = false, recovering = false, wasConnected = false;
+  let roomPeerId = null, hostPeerId = null, screenOutStream = null, wakeLock = null;
+  let reconnTimer = null, reconnTries = 0, redialTimer = null, redialTries = 0, graceTimer = null;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let remoteMicOn = true, callStart = null, callTick = null, callEndTimer = null;
   // Presets de qualidade da transmissão de tela
   const QUALITY = {
     fluid:    { w:1280, h:720,  fps:60, kbps:4000, hint:"motion", deg:"maintain-framerate" },
-    balanced: { w:1920, h:1080, fps:30, kbps:4500, hint:"motion", deg:"maintain-framerate" },
+    balanced: { w:1920, h:1080, fps:40, kbps:5500, hint:"motion", deg:"maintain-framerate" },
     sharp:    { w:1920, h:1080, fps:15, kbps:3000, hint:"detail", deg:"maintain-resolution" },
     saver:    { w:960,  h:540,  fps:30, kbps:1200, hint:"motion", deg:"maintain-framerate" }
   };
@@ -309,17 +316,36 @@
   }
 
   /* ---------- Peer ---------- */
+  const SOFT_ERRORS = ["network", "socket-error", "socket-closed", "server-error", "disconnected"];
   function createPeer(id){
     return new Promise((resolve, reject) => {
       const p = id ? new Peer(id) : new Peer();
-      p.on("open", () => resolve(p));
-      p.on("error", err => {
-        if (err.type === "unavailable-id") reject(err);
-        else if (err.type === "peer-unavailable") toast("Sala não encontrada. Confira o código.");
-        else toast("Erro: " + err.type);
-        if (err.type !== "peer-unavailable" && err.type !== "unavailable-id") console.error(err);
+      let opened = false;
+      const timeout = setTimeout(() => {
+        if (opened) return;
+        try { p.destroy(); } catch(e){}
+        reject(new Error("timeout"));
+      }, 12000);
+      p.on("open", () => {
+        opened = true; clearTimeout(timeout); resolve(p);
+        if (p === peer){ reconnTries = 0; clearTimeout(reconnTimer); restoreStatus(); } // voltou ao servidor
       });
-      p.on("disconnected", () => setStatus("Reconectando ao servidor…", false));
+      p.on("error", err => {
+        if (!opened && (err.type === "unavailable-id" || SOFT_ERRORS.includes(err.type))){
+          clearTimeout(timeout); try { p.destroy(); } catch(e){}
+          reject(err); return;
+        }
+        if (err.type === "peer-unavailable"){ if (!redialTries) toast("Sala não encontrada. Confira o código."); }
+        else if (!SOFT_ERRORS.includes(err.type)) toast("Erro: " + err.type);
+        console.warn("peer error:", err.type, err);
+      });
+      // Caiu a conexão com o servidor de sinalização: tenta voltar sozinho
+      p.on("disconnected", () => {
+        if (p !== peer || leaving) return;
+        setStatus("Reconectando ao servidor…", false);
+        scheduleReconnect(p);
+      });
+      p.on("close", () => { if (p === peer && !leaving) recoverPeer(); });
     });
   }
 
@@ -331,15 +357,17 @@
       remoteId = call.peer;
       if (type === "screen"){
         call.answer(); // só recebe
+        const oldScreen = screenInCall;
         screenInCall = call;
+        if (oldScreen && oldScreen !== call){ try { oldScreen.close(); } catch(e){} }
         call.on("stream", stream => {
           $("remoteScreen").srcObject = stream;
           applyScreenVolume(userScreenVol);
           $("tileRemoteScreen").classList.remove("hidden");
           updateLayout();
         });
-        call.on("close", clearRemoteScreen);
-        call.on("error", clearRemoteScreen);
+        call.on("close", () => { if (screenInCall === call) clearRemoteScreen(); });
+        call.on("error", () => { if (screenInCall === call) clearRemoteScreen(); });
       } else {
         call.answer(localStream);
         attachCamCall(call);
@@ -350,16 +378,26 @@
   }
 
   function attachCamCall(call){
+    if (camCall && camCall !== call){ const old = camCall; camCall = call; try { old.close(); } catch(e){} }
     camCall = call;
+    watchIce(call);
+    let announced = false;
     call.on("stream", stream => {
+      if (call !== camCall) return;
       $("remoteCam").srcObject = stream;
       startDucking(stream);
       $("waitMsg").style.display = "none";
       setStatus("Em chamada", true);
-      toast("Participante conectado!");
+      if (announced) return;
+      announced = true;
+      clearTimeout(graceTimer); redialTries = 0;
+      toast(wasConnected ? "Reconectado!" : "Participante conectado!");
+      startCallTimer();
+      wasConnected = true;
+      if (screenStream) resendScreen(); // retoma a transmissão de tela, se estava ativa
     });
-    call.on("close", onRemoteLeft);
-    call.on("error", onRemoteLeft);
+    call.on("close", () => { if (call === camCall) onRemoteLeft(); });
+    call.on("error", () => { if (call === camCall) onRemoteLeft(); });
   }
 
   function clearRemoteScreen(){
@@ -371,19 +409,32 @@
   function onRemoteLeft(){
     $("remoteCam").srcObject = null;
     $("waitMsg").style.display = "flex";
-    $("waitMsg").textContent = remoteName + " saiu da chamada.";
+    $("waitMsg").textContent = remoteName + (isHost ? " saiu ou perdeu a conexão. Aguardando…" : " saiu da chamada.");
     stopDucking();
     setRemoteName("");
-    remoteAvatar = null; remoteCamOn = true; dataConn = null;
-    refreshRemoteAvatar();
+    remoteAvatar = null; remoteCamOn = true; remoteMicOn = true;
+    try { dataConn && dataConn.close(); } catch(e){}
+    dataConn = null;
+    refreshRemoteAvatar(); refreshRemoteMic();
     clearRemoteScreen();
-    if (screenStream) stopScreenShare();
     camCall = null; remoteId = null;
+    scheduleCallEnd();
+    // mantém a transmissão por 30 s: se o outro voltar ela é retomada, senão é encerrada
+    if (screenStream){
+      clearTimeout(graceTimer);
+      graceTimer = setTimeout(() => { if (!camCall && screenStream) stopScreenShare(); }, 30000);
+    }
     setStatus(isHost ? "Sala aberta" : "Chamada encerrada", isHost);
+    if (!isHost && !leaving && wasConnected) startRedial(); // convidado tenta voltar sozinho
   }
 
   /* ---------- Nome ---------- */
   function cleanName(n){ return typeof n === "string" ? n.trim().slice(0, 24) : ""; }
+  // Nome de sala: minúsculas, sem acento, só letras/números e hífen
+  function sanitizeRoom(n){
+    return (typeof n === "string" ? n : "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 24);
+  }
   function setRemoteName(n){
     remoteName = cleanName(n) || "Participante";
     $("remoteName").textContent = remoteName;
@@ -420,16 +471,16 @@
       for (let i = 0; i < buf.length; i++){ const x = (buf[i] - 128) / 128; sum += x * x; }
       const rms = Math.sqrt(sum / buf.length);
       const speaking = rms > 0.02;
-      if (rms > 0.03) lastRemoteSpeech = performance.now(); // limiar mais baixo p/ eco: pega voz baixa
+      if (rms > 0.01) lastRemoteSpeech = performance.now(); // limiar mais baixo p/ eco: pega voz baixa
       const target = ($("optDuck").checked && speaking) ? userScreenVol * 0.2 : userScreenVol;
       current += (target - current) * (target < current ? 0.5 : 0.15); // abaixa rápido, volta devagar
       applyScreenVolume(current);
       // Eco: o som do sistema inclui a voz do participante; abaixa o áudio transmitido enquanto ele fala
       if (screenGainNode && audioCtx){
         // segura o abafamento ~0,6 s após a fala: a voz ainda toca nas caixas (atraso do buffer) e seria capturada
-        const gated = $("optEcho").checked && (performance.now() - lastRemoteSpeech < 250);
-        const g = gated ? screenOutVol * 0.4 : screenOutVol;
-        screenGainNode.gain.setTargetAtTime(g, audioCtx.currentTime, gated ? 0.05 : 0.2);
+        const gated = $("optEcho").checked && (performance.now() - lastRemoteSpeech < 600);
+        const g = gated ? screenOutVol * 0.03 : screenOutVol;
+        screenGainNode.gain.setTargetAtTime(g, audioCtx.currentTime, gated ? 0.015 : 0.3);
       }
     }, 80);
     duckNodes = [src, an];
@@ -467,12 +518,15 @@
     $("remoteAvatarBox").classList.toggle("show", !remoteCamOn);
     setMini("remoteMini", remoteAvatar);
   }
+  function refreshRemoteMic(){ $("remoteMic").style.display = remoteMicOn ? "none" : "inline"; }
   function sendData(o){ try { if (dataConn && dataConn.open) dataConn.send(o); } catch(e){} }
   function sendProfile(){
     const v = localStream && localStream.getVideoTracks()[0];
-    sendData({ type: "profile", name: myName, avatar: myAvatar, cam: !!(v && v.enabled) });
+    const a = localStream && localStream.getAudioTracks()[0];
+    sendData({ type: "profile", name: myName, avatar: myAvatar, cam: !!(v && v.enabled), mic: !!(a && a.enabled) });
   }
   function bindData(conn){
+    if (dataConn && dataConn !== conn){ try { dataConn.close(); } catch(e){} }
     dataConn = conn;
     if (conn.open) sendProfile(); else conn.on("open", sendProfile);
     conn.on("data", d => {
@@ -480,21 +534,185 @@
       if (d.type === "profile"){
         remoteAvatar = safeAvatar(d.avatar);
         remoteCamOn = d.cam !== false;
+        remoteMicOn = d.mic !== false;
+        refreshRemoteMic();
         if (typeof d.name === "string") setRemoteName(d.name); else refreshRemoteAvatar();
       } else if (d.type === "cam"){
         remoteCamOn = d.on !== false;
         refreshRemoteAvatar();
-      } else if (d.type === "chat"){
-        receiveChat(d.text);
+      } else if (d.type === "mic"){
+        remoteMicOn = d.on !== false;
+        refreshRemoteMic();
       }
     });
     conn.on("close", () => { if (dataConn === conn) dataConn = null; });
   }
 
+  /* ---------- Reconexão automática ---------- */
+  function restoreStatus(){
+    if (camCall && $("remoteCam").srcObject) setStatus("Em chamada", true);
+    else if (isHost) setStatus("Sala aberta – aguardando", true);
+    else setStatus("Conectando…", false);
+  }
+  // Reconecta ao servidor de sinalização com intervalos crescentes
+  function scheduleReconnect(p){
+    clearTimeout(reconnTimer);
+    reconnTimer = setTimeout(() => {
+      if (leaving || p !== peer || p.destroyed) return;
+      if (!p.disconnected){ reconnTries = 0; return; }
+      reconnTries++;
+      try { p.reconnect(); } catch(e){ console.warn(e); }
+      if (reconnTries >= 6){ recoverPeer(); return; } // não adiantou: cria um novo peer
+      scheduleReconnect(p);                            // confere de novo mais tarde
+    }, Math.min(800 * (reconnTries + 1), 6000));
+  }
+  // Recria o peer (a sala mantém o mesmo código) quando o atual morreu
+  async function recoverPeer(){
+    if (leaving || recovering) return;
+    recovering = true;
+    setStatus("Reconectando ao servidor…", false);
+    for (let i = 0; i < 10 && !leaving; i++){
+      try {
+        const np = await createPeer(isHost ? roomPeerId : undefined);
+        if (leaving){ try { np.destroy(); } catch(e){} break; }
+        peer = np;
+        bindPeerEvents();
+        recovering = false; reconnTries = 0; redialTries = 0;
+        restoreStatus();
+        if (!isHost && !camCall && wasConnected) startRedial(true);
+        return;
+      } catch(e){ await sleep(Math.min(1000 * (i + 1), 8000)); }
+    }
+    recovering = false;
+    if (!leaving){
+      setStatus("Sem conexão com o servidor", false);
+      toast("Não foi possível reconectar ao servidor. Clique em Sair e entre de novo.", 8000);
+    }
+  }
+  // Convidado: liga de novo para a sala quando a chamada cai
+  function redialHost(){
+    if (isHost || leaving || !peer || peer.destroyed || !hostPeerId) return;
+    const call = peer.call(hostPeerId, localStream, { metadata: { type: "cam", name: myName } });
+    if (!call) return;
+    remoteId = hostPeerId;
+    attachCamCall(call);
+  }
+  function startRedial(immediate){
+    clearTimeout(redialTimer);
+    if (isHost || leaving) return;
+    if (redialTries >= 8){
+      redialTries = 0;
+      setStatus("Chamada encerrada", false);
+      $("waitMsg").style.display = "flex";
+      $("waitMsg").textContent = "Não foi possível reconectar. A sala pode ter sido encerrada. Clique em Sair para voltar.";
+      return;
+    }
+    setStatus("Reconectando à sala…", false);
+    $("waitMsg").style.display = "flex";
+    $("waitMsg").textContent = "Conexão perdida. Reconectando…";
+    redialTimer = setTimeout(() => {
+      if (leaving || camCall) return;
+      redialTries++;
+      if (!peer || peer.destroyed || peer.disconnected){ startRedial(); return; }
+      redialHost();
+      const c = camCall;
+      // se a nova chamada não conectar em 10 s, derruba e tenta outra vez
+      setTimeout(() => {
+        if (!leaving && c && c === camCall && !$("remoteCam").srcObject){ try { c.close(); } catch(e){} }
+      }, 10000);
+    }, immediate ? 300 : Math.min(1500 * (redialTries + 1), 6000));
+  }
+  // Vigia a conexão entre os dois: se ficar "instável" por muito tempo, derruba para refazer
+  function watchIce(call){
+    const pc = call.peerConnection;
+    if (!pc) return;
+    let t = null;
+    pc.addEventListener("iceconnectionstatechange", () => {
+      clearTimeout(t);
+      const st = pc.iceConnectionState;
+      if (st === "disconnected"){
+        if (call === camCall){ setStatus("Conexão instável…", false); toast("Conexão instável. Tentando recuperar…"); }
+        t = setTimeout(() => {
+          if (pc.iceConnectionState === "disconnected" && call === camCall){ try { call.close(); } catch(e){} }
+        }, isHost ? 20000 : 8000);
+      } else if ((st === "connected" || st === "completed") && call === camCall){
+        setStatus("Em chamada", true);
+      }
+    });
+  }
+  // Retoma a transmissão de tela depois de uma reconexão
+  function resendScreen(){
+    if (!screenStream || !screenOutStream || !remoteId || !peer || peer.destroyed) return;
+    try { screenOutCall && screenOutCall.close(); } catch(e){}
+    screenOutCall = peer.call(remoteId, screenOutStream, { metadata: { type: "screen" } });
+    applyScreenQuality();
+    toast("Transmissão de tela retomada.");
+  }
+  // Mantém a tela acesa e reage a queda/volta da internet e a abas em segundo plano
+  async function acquireWakeLock(){
+    try {
+      if ("wakeLock" in navigator && !wakeLock){
+        wakeLock = await navigator.wakeLock.request("screen");
+        wakeLock.addEventListener("release", () => { wakeLock = null; });
+      }
+    } catch(e){}
+  }
+  function releaseWakeLock(){ try { wakeLock && wakeLock.release(); } catch(e){} wakeLock = null; }
+  function checkConnection(){
+    if (leaving || !peer) return;
+    if (peer.destroyed) recoverPeer();
+    else if (peer.disconnected){ try { peer.reconnect(); } catch(e){} scheduleReconnect(peer); }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && peer && !leaving){ acquireWakeLock(); checkConnection(); }
+  });
+  window.addEventListener("online", () => { if (peer && !leaving){ toast("Internet de volta. Reconectando…"); checkConnection(); } });
+  window.addEventListener("offline", () => { if (peer && !leaving) toast("Sem internet. Reconecto assim que voltar.", 5000); });
+
+  /* ---------- Tempo de chamada ---------- */
+  function fmtTime(ms){
+    const t = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+    const pad = n => String(n).padStart(2, "0");
+    return (h ? h + ":" : "") + pad(m) + ":" + pad(sec);
+  }
+  function renderCallTimer(){
+    const el = $("callTimer");
+    if (callStart === null){ el.style.display = "none"; return; }
+    el.textContent = "⏱ " + fmtTime(Date.now() - callStart);
+    el.style.display = "inline";
+  }
+  function startCallTimer(){
+    clearTimeout(callEndTimer); callEndTimer = null;
+    if (callStart === null) callStart = Date.now();
+    clearInterval(callTick); callTick = setInterval(renderCallTimer, 1000);
+    renderCallTimer();
+  }
+  // Quando o outro sai, espera 45 s por uma reconexão antes de dar a chamada como encerrada
+  function scheduleCallEnd(){
+    clearTimeout(callEndTimer);
+    callEndTimer = setTimeout(stopCallTimer, 45000);
+  }
+  function stopCallTimer(){
+    clearTimeout(callEndTimer); callEndTimer = null;
+    clearInterval(callTick); callTick = null; callStart = null;
+    renderCallTimer();
+  }
+
   /* ---------- Criar / Entrar ---------- */
   async function startAs(host, targetId){
+    leaving = false; recovering = false; wasConnected = false; reconnTries = 0; redialTries = 0;
     myName = cleanName($("userName").value) || "Convidado";
     try { localStorage.setItem("meetlite-name", myName); } catch(e){}
+    let fixedCode = null;   // código fixo da sala (mesmo link sempre)
+    if (host){
+      let code = sanitizeRoom($("roomName").value);
+      if (code && code.length < 3){ toast("O nome da sala precisa ter pelo menos 3 letras ou números."); return; }
+      if (!code && $("optFixed").checked) code = randomId() + randomId().slice(0, 3);
+      if (code && $("optFixed").checked){ try { localStorage.setItem("meetlite-room", code); } catch(e){} }
+      if (code){ $("roomName").value = code; updateRoomHint(); }
+      fixedCode = code || null;
+    }
     getCtx(); // criado aqui, durante o clique, para o navegador permitir o áudio
     try {
       localStream = await getLocalMedia();
@@ -505,15 +723,26 @@
     showCall();
     isHost = host;
     setStatus("Conectando…", false);
+    acquireWakeLock();
 
     try {
       if (host){
         let id, tries = 0;
         while (true){
-          id = PREFIX + randomId();
+          id = PREFIX + (fixedCode || randomId());
           try { peer = await createPeer(id); break; }
-          catch (e){ if (++tries > 5) throw e; }
+          catch (e){
+            const inUse = fixedCode && e && e.type === "unavailable-id";
+            if (++tries > 5){
+              if (inUse){ toast("O nome \"" + fixedCode + "\" já está em uso. Escolha outro nome de sala.", 7000); return leave(); }
+              throw e;
+            }
+            // sala fixa: pode ser a sessão anterior ainda "pendurada" no servidor; espera e tenta de novo
+            if (inUse && tries === 1) toast("Sala em uso. Tentando de novo…");
+            await sleep(fixedCode ? 3000 : 600);
+          }
         }
+        roomPeerId = id;
         bindPeerEvents();
         const link = location.origin + location.pathname + "#" + id.replace(PREFIX, "");
         $("roomLink").textContent = link;
@@ -522,6 +751,7 @@
         setStatus("Sala aberta – aguardando", true);
       } else {
         peer = await createPeer();
+        hostPeerId = PREFIX + targetId;
         bindPeerEvents();
         const call = peer.call(PREFIX + targetId, localStream, { metadata: { type: "cam", name: myName } });
         if (!call){ toast("Falha ao iniciar a chamada."); return leave(); }
@@ -547,11 +777,12 @@
     $("btnCam").classList.toggle("off", !v || !v.enabled);
     $("btnMic").textContent = (a && a.enabled) ? "🎤 Microfone" : "🔇 Mudo";
     $("btnCam").textContent = (v && v.enabled) ? "📷 Câmera" : "🚫 Câmera off";
+    $("localMic").style.display = (a && a.enabled) ? "none" : "inline";
     refreshLocalAvatar();
   }
   $("btnMic").onclick = () => {
     const t = localStream && localStream.getAudioTracks()[0];
-    if (t){ t.enabled = !t.enabled; syncButtons(); }
+    if (t){ t.enabled = !t.enabled; syncButtons(); sendData({ type: "mic", on: t.enabled }); }
   };
   $("btnCam").onclick = () => {
     const t = localStream && localStream.getVideoTracks()[0];
@@ -601,6 +832,7 @@
     $("localScreen").srcObject = screenStream;
     $("tileLocalScreen").classList.remove("hidden");
     updateLayout();
+    screenOutStream = outStream;
     screenOutCall = peer.call(remoteId, outStream, { metadata: { type: "screen" } });
     screenStream.getVideoTracks()[0].addEventListener("ended", stopScreenShare);
     applyScreenQuality();
@@ -635,7 +867,8 @@
     if (screenStream){ screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
     if (screenOutCall){ try { screenOutCall.close(); } catch(e){} screenOutCall = null; }
     screenAudioNodes.forEach(n => { try { n.disconnect(); } catch(e){} });
-    screenAudioNodes = []; screenGainNode = null;
+    screenAudioNodes = []; screenGainNode = null; screenOutStream = null;
+    clearTimeout(graceTimer);
     $("localScreen").srcObject = null;
     $("tileLocalScreen").classList.add("hidden");
     updateLayout();
@@ -645,15 +878,17 @@
   $("btnScreen").onclick = () => screenStream ? stopScreenShare() : startScreenShare();
 
   function leave(){
+    leaving = true;
+    stopCallTimer();
+    clearTimeout(reconnTimer); clearTimeout(redialTimer); clearTimeout(graceTimer);
+    releaseWakeLock();
     stopScreenShare();
-    $("chatLog").textContent = ""; $("chatPanel").classList.remove("open");
-    chatUnread = 0; $("chatBadge").style.display = "none";
     [camCall, screenInCall].forEach(c => { try { c && c.close(); } catch(e){} });
     stopDucking();
     setRemoteName("");
     try { dataConn && dataConn.close(); } catch(e){}
-    dataConn = null; remoteAvatar = null; remoteCamOn = true;
-    refreshRemoteAvatar();
+    dataConn = null; remoteAvatar = null; remoteCamOn = true; remoteMicOn = true;
+    refreshRemoteAvatar(); refreshRemoteMic();
     $("localAvatarBox").classList.remove("show");
     if (peer){ try { peer.destroy(); } catch(e){} }
     if (localStream) localStream.getTracks().forEach(t => t.stop());
@@ -664,54 +899,12 @@
     clearRemoteScreen();
     history.replaceState(null, "", location.pathname);
     setStatus("Desconectado", false);
+    roomPeerId = hostPeerId = null; wasConnected = false;
     showLobby();
   }
   $("btnHang").onclick = leave;
   window.addEventListener("beforeunload", () => { if (peer) peer.destroy(); });
 
-    /* ---------- Chat de texto ---------- */
-  let chatUnread = 0;
-  function addMsg(text, who, mine){
-    const log = $("chatLog");
-    const d = document.createElement("div");
-    d.className = "msg" + (mine ? " me" : "");
-    if (who){ const s = document.createElement("small"); s.textContent = who; d.appendChild(s); }
-    d.appendChild(document.createTextNode(text));
-    log.appendChild(d);
-    log.scrollTop = log.scrollHeight;
-  }
-  function receiveChat(text){
-    if (typeof text !== "string" || !text.trim()) return;
-    text = text.slice(0, 500);
-    addMsg(text, remoteName, false);
-    if (!$("chatPanel").classList.contains("open")){
-      chatUnread++;
-      $("chatBadge").textContent = chatUnread;
-      $("chatBadge").style.display = "inline";
-    }
-  }
-  function toggleChat(open){
-    const p = $("chatPanel");
-    const o = typeof open === "boolean" ? open : !p.classList.contains("open");
-    p.classList.toggle("open", o);
-    if (o){
-      chatUnread = 0; $("chatBadge").style.display = "none";
-      $("chatLog").scrollTop = $("chatLog").scrollHeight;
-      $("chatInput").focus();
-    }
-  }
-  $("btnChat").onclick = () => toggleChat();
-  $("chatClose").onclick = () => toggleChat(false);
-  $("chatForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const text = $("chatInput").value.trim();
-    if (!text) return;
-    if (!dataConn || !dataConn.open) return toast("Aguarde alguém entrar na sala para conversar.");
-    sendData({ type: "chat", text });
-    addMsg(text, myName, true);
-    $("chatInput").value = "";
-  });
-  
   /* ---------- Lobby ---------- */
   $("btnCreate").onclick = () => startAs(true);
   function join(){
@@ -887,6 +1080,18 @@
   $("avModal").addEventListener("pointerdown", e => { if (e.target === $("avModal")) closeAvatarEditor(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeAvatarEditor(); });
   renderLobbyAvatar();
+
+  /* ---------- Sala fixa ---------- */
+  function updateRoomHint(){
+    const code = sanitizeRoom($("roomName").value);
+    $("roomHint").textContent = code ? "Link da sala: " + location.origin + location.pathname + "#" + code : "";
+  }
+  try { const r = localStorage.getItem("meetlite-room"); if (r) $("roomName").value = sanitizeRoom(r); } catch(e){}
+  updateRoomHint();
+  $("roomName").addEventListener("input", updateRoomHint);
+  $("optFixed").addEventListener("change", e => {
+    if (!e.target.checked){ try { localStorage.removeItem("meetlite-room"); } catch(err){} toast("Link fixo desativado: a próxima sala terá um link novo."); }
+  });
 
   // Se abrir um link com #codigo, o código já vem preenchido
   const hash = location.hash.replace("#", "");
